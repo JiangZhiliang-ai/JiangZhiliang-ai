@@ -15,8 +15,8 @@ START, END = "<!-- projects:start -->", "<!-- projects:end -->"
 EXAMPLES = {
     "AgentNotch": (
         "AgentNotch",
-        "在 Mac 刘海接收 AI 任务提醒，查看剩余额度。",
-        f"[模拟断网，看额度如何变化]({SITE}/scenes/desk.html)",
+        "几个 AI 同时跑，抬头看 Mac 刘海就知道谁在等你确认。展开工作台，找回截图、复制常用指令。",
+        f"[试试刘海提醒，展开工作台]({SITE}/scenes/desk.html)",
     ),
     "PlaySpell": (
         "PlaySpell 游诀",

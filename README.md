@@ -3,7 +3,7 @@
 <!-- projects:start -->
 ## 近期作品
 
-**AgentNotch**　<sub>2026.12.24　v1.0.0</sub><br>在 Mac 刘海接收 AI 任务提醒，查看剩余额度。<br>[模拟断网，看额度如何变化](https://jiangzhiliang-ai.github.io/scenes/desk.html)　[项目仓库](https://github.com/JiangZhiliang-ai/AgentNotch)
+**AgentNotch**　<sub>2026.12.24　v1.0.0</sub><br>几个 AI 同时跑，抬头看 Mac 刘海就知道谁在等你确认。展开工作台，找回截图、复制常用指令。<br>[试试刘海提醒，展开工作台](https://jiangzhiliang-ai.github.io/scenes/desk.html)　[项目仓库](https://github.com/JiangZhiliang-ai/AgentNotch)
 
 **PlaySpell 游诀**　<sub>2026.12.23　v0.1.0</sub><br>说出想玩的游戏，试玩一局，再用对话改玩法。<br>[看 8 款游戏实机画面](https://github.com/JiangZhiliang-ai/PlaySpell/blob/main/docs/GALLERY.md)　[项目仓库](https://github.com/JiangZhiliang-ai/PlaySpell)
 
