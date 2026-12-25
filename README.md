@@ -1,28 +1,15 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./zhiliang-night.jpg">
-  <img src="./zhiliang-day.jpg" width="100%" alt="志梁 Zhiliang · 山谷中的桥与远行的人">
-</picture>
+<a href="https://jiangzhiliang-ai.github.io/JZL-OS/#product"><img src="./portfolio.svg" width="100%" alt="蒋志梁 · AI 产品经理 ｜ 打开 JZL OS 互动作品集"></a>
 
-[个人网站](https://jiangzhiliang-ai.github.io/JZL-OS/)
+<!-- projects:start -->
+## 近期作品
 
-## 商品图 Agent
+**AgentNotch**　<sub>2026.12.24　v1.0.0</sub><br>在 Mac 刘海接收 AI 任务提醒，查看剩余额度。<br>[模拟断网，看额度如何变化](https://jiangzhiliang-ai.github.io/scenes/desk.html)　[项目仓库](https://github.com/JiangZhiliang-ai/AgentNotch)
 
-我做了个小工具，给一张商品照换场景。比如下面这台相机，原图是白底，换完就到了咖啡馆里。
+**PlaySpell 游诀**　<sub>2026.12.23　v0.1.0</sub><br>说出想玩的游戏，试玩一局，再用对话改玩法。<br>[看 8 款游戏实机画面](https://github.com/JiangZhiliang-ai/PlaySpell/blob/main/docs/GALLERY.md)　[项目仓库](https://github.com/JiangZhiliang-ai/PlaySpell)
 
-<a href="https://jiangzhiliang-ai.github.io/product-image-agent/#sample"><img src="./camera.jpg" width="100%" alt="左边是相机白底原图，右边是 AI 生成的咖啡馆手持相机场景。点击查看完整示例。"></a>
+**商品图 Agent**　<sub>2026.12.02　源码</sub><br>给商品照换背景时，AI 在相机上多写了一行字。<br>[拖动对比两张图](https://jiangzhiliang-ai.github.io/scenes/camera.html)　[商品图核对清单](https://github.com/JiangZhiliang-ai/JiangZhiliang-ai/blob/main/camera-check.md)　[项目仓库](https://github.com/JiangZhiliang-ai/product-image-agent)
+<!-- projects:end -->
 
-**[看完整示例](https://jiangzhiliang-ai.github.io/product-image-agent/#sample)**　·　[查看源码](https://github.com/JiangZhiliang-ai/product-image-agent)　·　[本地运行](https://github.com/JiangZhiliang-ai/product-image-agent#本地运行)（需配置 Dify Chatflow）
+---
 
-### 这还是同一台相机吗？
-
-放大右图，镜头上方多了一行原图里没有的字。拿这张图讨论怎么拍还行，放到商品详情页就容易让人误会。
-
-[放大看差异，附商品图检查清单 →](https://github.com/JiangZhiliang-ai/JiangZhiliang-ai/blob/main/camera-check.md)
-
-## [PlaySpell 游诀](https://github.com/JiangZhiliang-ai/PlaySpell)
-
-把想玩的游戏说给游诀听，它会在你的 Mac 上做出一个能玩的版本。
-
-## [AgentNotch](https://github.com/JiangZhiliang-ai/AgentNotch)
-
-放在 Mac 刘海下面的轻量 AI 工作台。
+[关于我](https://jiangzhiliang-ai.github.io/JZL-OS/#about)　 · 　[产品手记](https://jiangzhiliang-ai.github.io/JZL-OS/#notes)　 · 　[全部仓库](https://github.com/JiangZhiliang-ai?tab=repositories)
