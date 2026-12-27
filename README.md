@@ -29,7 +29,7 @@
 
 ### 更多近期项目
 
-**[LayerLab](https://github.com/JiangZhiliang-ai/LayerLab)**　<sub>2026.12.27&nbsp;v0.1.0</sub><br>本地 AI 拆图工作台。批量提取透明素材、补绘背景，在无限画布上跨图复用，导出分层 PSD。模型装好后在本机推理，不消耗云端额度。
+**[LayerLab](https://github.com/JiangZhiliang-ai/LayerLab)**　<sub>2026.12.28&nbsp;v0.1.4</sub><br>开源的本地 AI 拆图工具。把平面图片拆成可编辑的图层，批量提取透明 PNG，在无限画布上跨图复用素材，导出分层 PSD。
 <!-- projects:end -->
 
 ---
