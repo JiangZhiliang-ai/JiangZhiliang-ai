@@ -15,7 +15,7 @@ START, END = "<!-- projects:start -->", "<!-- projects:end -->"
 EXAMPLES = {
     "AgentNotch": (
         "AgentNotch｜Mac 上的 AI 多任务工作台",
-        "同时用 Claude 和 Codex，怎么知道谁在等你？选中**「仅需处理时弹窗」**，Codex 做完的清单留在收件箱，Claude 等你确认时，Mac 刘海就会提醒你。展开工作台，还能查看各平台剩余额度、找回截图和复制常用指令。",
+        "同时用 Claude 和 Codex，怎么知道谁在等你？选中「**仅需处理时弹窗**」，Codex 做完的清单留在收件箱，Claude 等你确认时，Mac 刘海就会提醒你。展开工作台，还能查看各平台剩余额度、找回截图和复制常用指令。",
         "agentnotch.png", "Claude 等待确认、Codex 已完成，以及工作台里的额度和待办（示例数据）",
         f"{SITE}/scenes/desk.html", "切换提醒模式，体验工作台", "",
     ),
