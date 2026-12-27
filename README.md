@@ -5,11 +5,11 @@
 
 ### AgentNotch｜AI 多任务工作台
 
-同时用 Claude 和 Codex，怎么知道谁在等你？选中「**仅需处理时弹窗**」，Codex 做完的清单留在收件箱，Claude 等你确认时，Mac 刘海就会提醒你。展开工作台，还能查看各平台剩余额度、找回截图和复制常用指令。
+几个 AI 同时跑，谁在等你确认，额度还剩多少？**把鼠标移到 Mac 刘海上**，小窗会自动显示各平台的剩余额度和最近的任务消息。**单击刘海**展开工作台，查看额度重置时间、找回截图或复制常用指令。
 
-<a href="https://jiangzhiliang-ai.github.io/scenes/desk.html"><img src="./agentnotch.png" width="100%" alt="Claude 等待确认、Codex 已完成，以及工作台里的额度和待办（示例数据）"></a>
+<a href="https://jiangzhiliang-ai.github.io/scenes/desk.html"><img src="./agentnotch-flow.png" width="100%" alt="鼠标移到刘海，自动弹出额度和消息小窗。单击刘海，展开完整工作台（示例数据）。"></a>
 
-**[体验刘海提醒与工作台](https://jiangzhiliang-ai.github.io/scenes/desk.html)** · [GitHub](https://github.com/JiangZhiliang-ai/AgentNotch)  <sub>2026.12.24&nbsp;v1.0.0</sub>
+**[试试悬停和点击](https://jiangzhiliang-ai.github.io/scenes/desk.html)** · [GitHub](https://github.com/JiangZhiliang-ai/AgentNotch)  <sub>2026.12.24&nbsp;v1.0.0</sub>
 
 ### PlaySpell 游诀｜AI 游戏创作工具
 

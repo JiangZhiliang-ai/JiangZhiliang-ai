@@ -36,6 +36,13 @@ class TestProfile(unittest.TestCase):
         self.repos[0]["topics"] = ["profile-hide"]
         self.assertNotIn("PlaySpell", render(self.rows()))
 
+    def test_notch_walkthrough(self):
+        section = render(self.rows()).split("### PlaySpell")[0]
+        self.assertLess(section.index("鼠标移到"), section.index("单击刘海"))
+        self.assertIn('src="./agentnotch-flow.png"', section)
+        self.assertIn("/scenes/desk.html", section)
+        self.assertNotIn("⌘", section)
+
     def test_new_version(self):
         self.events["PlaySpell"].insert(0, release(28))
         self.assertEqual(self.rows()[0][1], "PlaySpell")
