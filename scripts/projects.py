@@ -14,19 +14,24 @@ START, END = "<!-- projects:start -->", "<!-- projects:end -->"
 # Handwritten examples have priority over repository descriptions.
 EXAMPLES = {
     "AgentNotch": (
-        "AgentNotch",
-        "几个 AI 同时跑，抬头看 Mac 刘海就知道谁在等你确认。展开工作台，找回截图、复制常用指令。",
-        f"[试试刘海提醒，展开工作台]({SITE}/scenes/desk.html)",
+        "AgentNotch｜Mac 上的 AI 多任务工作台",
+        "同时用 Claude 和 Codex，怎么知道谁在等你？选中**「仅需处理时弹窗」**，Codex 做完的清单留在收件箱，Claude 等你确认时，Mac 刘海就会提醒你。展开工作台，还能查看各平台剩余额度、找回截图和复制常用指令。",
+        "agentnotch.png", "Claude 等待确认、Codex 已完成，以及工作台里的额度和待办（示例数据）",
+        f"{SITE}/scenes/desk.html", "切换提醒模式，体验工作台", "",
     ),
     "PlaySpell": (
-        "PlaySpell 游诀",
-        "说出想玩的游戏，试玩一局，再用对话改玩法。",
-        f"[看 8 款游戏实机画面]({GITHUB}/PlaySpell/blob/main/docs/GALLERY.md)",
+        "PlaySpell 游诀｜AI 游戏创作工具",
+        "用一句话描述想玩的游戏，AI 在 Mac 上生成能直接试玩的版本。玩过一局，还能**用对话修改玩法和场景**。比如断桥总是跳不过去，就告诉游诀「桥别改，让我在空中冲刺一次」。",
+        "playspell.png", "游诀的对话与试玩界面，以及《雨后邮差》和《星轨闪击》的实机画面",
+        f"{SITE}/scenes/playspell.html", "看 53 秒实机演示",
+        f"[浏览 8 款游戏]({GITHUB}/PlaySpell/blob/main/docs/GALLERY.md)",
     ),
     "product-image-agent": (
-        "商品图 Agent",
-        "给商品照换背景时，AI 在相机上多写了一行字。",
-        f"[拖动对比两张图]({SITE}/scenes/camera.html)　[商品图核对清单]({GITHUB}/{OWNER}/blob/main/camera-check.md)",
+        "商品图 Agent｜AI 电商商品图生成工具",
+        "商家上传一张商品照，选好场景、画幅和数量，就能**批量生成商品场景图**。工具通过 Dify 生成图片，自动去重后供你预览和下载。下面这台相机从白底换到了咖啡馆，拖动对比就能检查机身细节。",
+        "camera.jpg", "左侧是白底相机原图，右侧是 AI 生成的咖啡馆手持场景",
+        f"{SITE}/scenes/camera.html", "拖动对比原图与成图",
+        f"[商品图核对清单]({GITHUB}/{OWNER}/blob/main/camera-check.md)",
     ),
 }
 
@@ -62,25 +67,36 @@ def recent(repos, releases):
         release = max(stable, key=lambda r: r["published_at"], default=None)
         date = release["published_at"] if release else repo["created_at"]
         rows.append((date, name, repo, release))
-    return sorted(rows, key=lambda row: row[:2], reverse=True)[:3]
+    ordered = sorted(rows, key=lambda row: row[:2], reverse=True)
+    # Keep illustrated projects visible even after a new release enters the top three.
+    return [row for i, row in enumerate(ordered) if i < 3 or row[1] in EXAMPLES]
 
 
 def render(rows):
     blocks = ["## 近期作品"]
+    others = []
     for date, name, repo, release in rows:
         local = datetime.fromisoformat(date.replace("Z","+00:00")).astimezone(timezone(timedelta(hours=8)))
-        title, description, more = EXAMPLES.get(name, (plain(name, 60), plain(repo.get("description") or "", 80), ""))
+        example = EXAMPLES.get(name)
         url = f"{GITHUB}/{name}"
         meta = f"{local:%Y.%m.%d}"
         if release:
             meta += "　"+plain(release["tag_name"], 24)
         else:
             meta += "　源码"
-        line = f"**{title}**　<sub>{meta}</sub>"
-        if description:
-            line += "<br>"+description
-        line += "<br>"+"　".join(filter(None, (more, f"[项目仓库]({url})")))
-        blocks.append(line)
+        if example:
+            title, description, image, alt, demo, label, extra = example
+            links = [f"**[{label}]({demo})**", extra]
+            preview = f'<a href="{demo}"><img src="./{image}" width="100%" alt="{alt}"></a>'
+        else:
+            title, description = plain(name, 60), plain(repo.get("description") or "", 120)
+            others.append(f"**[{title}]({url})**　<sub>{meta}</sub>" + ("<br>" + description if description else ""))
+            continue
+        links += [f"[GitHub 仓库]({url})", f"<sub>{meta}</sub>"]
+        parts = [f"### {title}", description, preview, "　·　".join(filter(None, links))]
+        blocks.append("\n\n".join(filter(None, parts)))
+    if others:
+        blocks += ["### 更多近期项目", *others]
     return "\n\n".join(blocks)
 
 
