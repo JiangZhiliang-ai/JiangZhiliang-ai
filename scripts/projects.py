@@ -13,6 +13,13 @@ EXCLUDE = {OWNER.lower(), OWNER.lower()+".github.io", ".github"}
 START, END = "<!-- projects:start -->", "<!-- projects:end -->"
 # Handwritten examples have priority over repository descriptions.
 EXAMPLES = {
+    "LayerLab": (
+        "LayerLab｜本地 AI 拆图工具",
+        "把木柜上的金猫拖到海边，原来被挡住的书脊怎么办？LayerLab 能把平面图拆成独立图层，**移走摆件，补出背景**，再导出透明 PNG 或分层 PSD。",
+        "layerlab.gif", "把金色猫摆件从木柜拖到海岸照，书本留在原位",
+        f"{SITE}/LayerLab/?v=012#how", "试试跨图拖动",
+        f"[切换图层]({SITE}/LayerLab/?v=012#room)",
+    ),
     "AgentNotch": (
         "AgentNotch｜AI 多任务工作台",
         "几个 AI 同时跑，谁在等你确认，额度还剩多少？**把鼠标移到 Mac 刘海上**，小窗会自动显示各平台的剩余额度和最近的任务消息。**单击刘海**展开工作台，查看额度重置时间、找回截图或复制常用指令。",
@@ -68,13 +75,10 @@ def recent(repos, releases):
         date = release["published_at"] if release else repo["created_at"]
         rows.append((date, name, repo, release))
     ordered = sorted(rows, key=lambda row: row[:2], reverse=True)
-    # Keep illustrated projects visible even after a new release enters the top three.
-    return [row for i, row in enumerate(ordered) if i < 3 or row[1] in EXAMPLES]
-
+    return ordered[:3]
 
 def render(rows):
     blocks = ["## 近期作品"]
-    others = []
     for date, name, repo, release in rows:
         local = datetime.fromisoformat(date.replace("Z","+00:00")).astimezone(timezone(timedelta(hours=8)))
         example = EXAMPLES.get(name)
@@ -90,13 +94,11 @@ def render(rows):
             preview = f'<a href="{demo}"><img src="./{image}" width="100%" alt="{alt}"></a>'
         else:
             title, description = plain(name, 60), plain(repo.get("description") or "", 120)
-            others.append(f"**[{title}]({url})**　<sub>{meta}</sub>" + ("<br>" + description if description else ""))
+            blocks.append(f"**[{title}]({url})**　<sub>{meta}</sub>" + ("<br>" + description if description else ""))
             continue
         links.append(f"[GitHub]({url})")
         parts = [f"### {title}", description, preview, " · ".join(filter(None, links)) + f"  <sub>{meta}</sub>"]
         blocks.append("\n\n".join(filter(None, parts)))
-    if others:
-        blocks += ["### 更多近期项目", *others]
     return "\n\n".join(blocks)
 
 

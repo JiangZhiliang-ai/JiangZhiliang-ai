@@ -26,11 +26,21 @@ class TestProfile(unittest.TestCase):
 
     def test_new_project(self):
         self.repos.append(project("New", 26))
-        self.assertEqual([r[1] for r in self.rows()], ["New", "AgentNotch", "PlaySpell", "product-image-agent"])
+        self.assertEqual([r[1] for r in self.rows()], ["New", "AgentNotch", "PlaySpell"])
         text = render(self.rows())
-        self.assertEqual(text.count('<img src='), 3)
-        self.assertLess(text.index("商品图 Agent"), text.index("[New]"))
+        self.assertEqual(text.count('<img src='), 2)
+        self.assertLess(text.index("[New]"), text.index("AgentNotch"))
+        self.assertNotIn("商品图 Agent", text)
         self.assertIn("scenes/playspell.html", text)
+
+    def test_layerlab_first(self):
+        self.repos.append(project("LayerLab", 27))
+        self.events["LayerLab"] = [release(28)]
+        text = render(self.rows())
+        self.assertTrue(text.startswith("## 近期作品\n\n### LayerLab"))
+        self.assertIn("layerlab.gif", text)
+        self.assertLess(text.index("AgentNotch"), text.index("PlaySpell"))
+        self.assertNotIn("商品图 Agent", text)
 
     def test_hidden_featured_project(self):
         self.repos[0]["topics"] = ["profile-hide"]

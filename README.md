@@ -3,6 +3,14 @@
 <!-- projects:start -->
 ## 近期作品
 
+### LayerLab｜本地 AI 拆图工具
+
+把木柜上的金猫拖到海边，原来被挡住的书脊怎么办？LayerLab 能把平面图拆成独立图层，**移走摆件，补出背景**，再导出透明 PNG 或分层 PSD。
+
+<a href="https://jiangzhiliang-ai.github.io/LayerLab/?v=012#how"><img src="./layerlab.gif" width="100%" alt="把金色猫摆件从木柜拖到海岸照，书本留在原位"></a>
+
+**[试试跨图拖动](https://jiangzhiliang-ai.github.io/LayerLab/?v=012#how)** · [切换图层](https://jiangzhiliang-ai.github.io/LayerLab/?v=012#room) · [GitHub](https://github.com/JiangZhiliang-ai/LayerLab)  <sub>2026.12.28&nbsp;v0.1.4</sub>
+
 ### AgentNotch｜AI 多任务工作台
 
 几个 AI 同时跑，谁在等你确认，额度还剩多少？**把鼠标移到 Mac 刘海上**，小窗会自动显示各平台的剩余额度和最近的任务消息。**单击刘海**展开工作台，查看额度重置时间、找回截图或复制常用指令。
@@ -18,18 +26,6 @@
 <a href="https://jiangzhiliang-ai.github.io/scenes/playspell.html"><img src="./playspell.png" width="100%" alt="游诀的对话与试玩界面，以及《雨后邮差》和《星轨闪击》的实机画面"></a>
 
 **[看 53 秒演示](https://jiangzhiliang-ai.github.io/scenes/playspell.html)** · [8 款游戏](https://github.com/JiangZhiliang-ai/PlaySpell/blob/main/docs/GALLERY.md) · [GitHub](https://github.com/JiangZhiliang-ai/PlaySpell)  <sub>2026.12.23&nbsp;v0.1.0</sub>
-
-### 商品图 Agent｜AI 电商商品图生成工具
-
-商家上传一张商品照，选好场景、画幅和数量，就能**批量生成商品场景图**。工具通过 Dify 生成图片，自动去重后供你预览和下载。下面这台相机从白底换到了咖啡馆，拖动对比就能检查机身细节。
-
-<a href="https://jiangzhiliang-ai.github.io/scenes/camera.html"><img src="./camera.jpg" width="100%" alt="左侧是白底相机原图，右侧是 AI 生成的咖啡馆手持场景"></a>
-
-**[拖动看对比](https://jiangzhiliang-ai.github.io/scenes/camera.html)** · [核对清单](https://github.com/JiangZhiliang-ai/JiangZhiliang-ai/blob/main/camera-check.md) · [GitHub](https://github.com/JiangZhiliang-ai/product-image-agent)  <sub>2026.12.02&nbsp;源码</sub>
-
-### 更多近期项目
-
-**[LayerLab](https://github.com/JiangZhiliang-ai/LayerLab)**　<sub>2026.12.28&nbsp;v0.1.4</sub><br>开源的本地 AI 拆图工具。把平面图片拆成可编辑的图层，批量提取透明 PNG，在无限画布上跨图复用素材，导出分层 PSD。
 <!-- projects:end -->
 
 ---
