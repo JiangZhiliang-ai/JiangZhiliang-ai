@@ -3,6 +3,14 @@
 <!-- projects:start -->
 ## 近期作品
 
+### Dawn｜个人 AI 创作工作台
+
+找到原始报道、核对出处，写成有来源的长文与小红书卡片（Mac 本机运行，Apple 芯片）
+
+<a href="https://github.com/JiangZhiliang-ai/dawn#readme"><img src="https://raw.githubusercontent.com/JiangZhiliang-ai/dawn/main/docs/images/demo.gif" width="100%" alt="Dawn 演示：首页、选题广场、查来源、产品与模型跟踪、X 热点、文章与卡片"></a>
+
+**[查看项目](https://github.com/JiangZhiliang-ai/dawn#readme)** · [反馈建议](https://github.com/JiangZhiliang-ai/dawn/issues)  <sub>2026.12.29&nbsp;v1.0.0</sub>
+
 ### PlaySpell 游诀｜AI 游戏创作工具
 
 用一句话描述想玩的游戏，AI 在 Mac 上生成能直接试玩的版本。玩过一局，还能**用对话修改玩法和场景**。比如断桥总是跳不过去，就告诉游诀「桥别改，让我在空中冲刺一次」。
@@ -18,14 +26,6 @@
 <a href="https://jiangzhiliang-ai.github.io/LayerLab/?v=012#how"><img src="./layerlab.gif" width="100%" alt="把金色猫摆件从木柜拖到海岸照，书本留在原位"></a>
 
 **[试试跨图拖动](https://jiangzhiliang-ai.github.io/LayerLab/?v=012#how)** · [切换图层](https://jiangzhiliang-ai.github.io/LayerLab/?v=012#room) · [GitHub](https://github.com/JiangZhiliang-ai/LayerLab)  <sub>2026.12.28&nbsp;v0.1.4</sub>
-
-### AgentNotch｜AI 多任务工作台
-
-几个 AI 同时跑，谁在等你确认，额度还剩多少？**把鼠标移到 Mac 刘海上**，小窗会自动显示各平台的剩余额度和最近的任务消息。**单击刘海**展开工作台，查看额度重置时间、找回截图或复制常用指令。
-
-<a href="https://jiangzhiliang-ai.github.io/scenes/desk.html"><img src="./agentnotch-flow.png" width="100%" alt="鼠标移到刘海，自动弹出额度和消息小窗。单击刘海，展开完整工作台（示例数据）。"></a>
-
-**[试试悬停和点击](https://jiangzhiliang-ai.github.io/scenes/desk.html)** · [GitHub](https://github.com/JiangZhiliang-ai/AgentNotch)  <sub>2026.12.24&nbsp;v1.0.0</sub>
 <!-- projects:end -->
 
 ---

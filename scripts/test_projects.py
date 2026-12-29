@@ -1,4 +1,6 @@
 import unittest
+from unittest.mock import patch
+from projects import enrich
 from projects import START, END, recent, render, update
 
 
@@ -29,7 +31,7 @@ class TestProfile(unittest.TestCase):
         self.assertEqual([r[1] for r in self.rows()], ["New", "AgentNotch", "PlaySpell"])
         text = render(self.rows())
         self.assertEqual(text.count('<img src='), 2)
-        self.assertLess(text.index("[New]"), text.index("AgentNotch"))
+        self.assertLess(text.index("### New"), text.index("AgentNotch"))
         self.assertNotIn("商品图 Agent", text)
         self.assertIn("scenes/playspell.html", text)
 
@@ -74,3 +76,41 @@ class TestProfile(unittest.TestCase):
         self.assertNotIn("![a]", result)
         self.assertRaises(ValueError, update, source, [])
         self.assertRaises(ValueError, update, "", self.rows())
+
+    @patch("projects.valid_image", return_value=True)
+    def test_auto_demo(self, check):
+        repo = project("New", 30, default_branch="main", has_issues=True)
+        doc = """# New · 创作工具
+
+查阅原文，整理素材。
+
+![logo](logo.gif)
+![截图](images/screenshot.png)
+![演示](https://other.test/demo.gif)
+[![演示 "动画"](../assets/demo.gif)](https://example.com)
+"""
+        with patch("projects.readme", return_value=("docs/README.md", doc)):
+            enrich(repo)
+        check.assert_called_once_with("https://raw.githubusercontent.com/JiangZhiliang-ai/New/main/assets/demo.gif")
+        self.repos.append(repo)
+        text = render(self.rows())
+        self.assertIn("### New｜创作工具", text)
+        self.assertIn("查阅原文", text)
+        self.assertIn("&quot;动画&quot;", text)
+        self.assertIn("New/issues", text)
+        self.assertNotIn("other.test", text)
+
+    @patch("projects.valid_image", side_effect=[False, True])
+    def test_fallback(self, check):
+        repo = project("New", default_branch="main", description="简介")
+        doc = '![演示](demo.gif) <img alt="截图" src="view.png">'
+        with patch("projects.readme", return_value=("README.md", doc)):
+            enrich(repo)
+        self.assertTrue(repo["preview"][0].endswith("/view.png"))
+        self.assertEqual(repo["description"], "简介")
+
+    def test_no_demo(self):
+        repo = project("New", default_branch="main", description="简介")
+        with patch("projects.readme", return_value=("README.md", "![图标](demo-logo.png)")):
+            enrich(repo)
+        self.assertNotIn("preview", repo)

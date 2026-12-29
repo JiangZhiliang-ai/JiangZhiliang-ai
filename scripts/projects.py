@@ -1,4 +1,8 @@
 """Refresh just the public project list. Add the profile-hide topic to opt out."""
+import base64
+import html
+import posixpath
+from urllib.parse import quote, unquote
 import json
 import re
 import subprocess
@@ -77,6 +81,73 @@ def recent(repos, releases):
     ordered = sorted(rows, key=lambda row: row[:2], reverse=True)
     return ordered[:3]
 
+def readme(repo):
+    endpoint = f"repos/{OWNER}/{repo['name']}/readme"
+    result = subprocess.run(["gh", "api", endpoint], capture_output=True, timeout=25)
+    if result.returncode:
+        if b"HTTP 404" in result.stderr:
+            return "", ""
+        raise RuntimeError(f"Cannot read {endpoint}")
+    doc = json.loads(result.stdout)
+    return doc["path"], base64.b64decode(doc["content"]).decode("utf-8", "replace")
+
+
+def candidates(repo, path, text):
+    # Only use demonstration assets in the project's own public branch.
+    branch = repo["default_branch"]
+    name = repo["name"]
+    raw = f"https://raw.githubusercontent.com/{OWNER}/{name}/{branch}/"
+    blob = f"{GITHUB}/{name}/blob/{branch}/"
+    choices = []
+    text = re.sub(r"(?s)<!--.*?-->|\x60\x60\x60.*?\x60\x60\x60", "", text)
+    for match in re.finditer(r'!\[([^\]]*)\]\(<?([^\s)>]+)[^)]*\)|<img\b[^>]*>', text, re.I):
+        alt, src = match.groups()
+        if not src:
+            attrs = dict(re.findall(r"""\s(alt|src)=["']([^"']*)["']""", match.group()))
+            alt, src = attrs.get("alt", ""), attrs.get("src", "")
+        if src.startswith((blob, raw)):
+            src = src[len(blob if src.startswith(blob) else raw):]
+        elif re.match(r"^[a-zA-Z][\w+.-]*:|^//", src):
+            continue
+        else:
+            src = posixpath.join(posixpath.dirname(path), src)
+        src = posixpath.normpath(unquote(src.split("?")[0].split("#")[0])).lstrip("/")
+        if src.startswith("..") or not re.search(r"\.(gif|png|webp|jpe?g)$", src, re.I):
+            continue
+        label = src + " " + alt
+        if re.search("logo|badge|avatar|icon|二维码|徽章|图标", label, re.I):
+            continue
+        demo = re.search("demo|walkthrough|preview|showcase|flow|演示|预览", label, re.I)
+        if not demo and not re.search(r"screenshot|screen[-_]|界面|截图|\.gif$", label, re.I):
+            continue
+        choices.append(((bool(demo), src.lower().endswith(".gif")), raw + quote(src), alt))
+    return sorted(choices, key=lambda item: item[0], reverse=True)
+
+
+def valid_image(url):
+    result = subprocess.run(["curl", "-fsS", "--head", "--max-time", "12", "--retry", "1",
+                             "--output", "/dev/null", "--write-out", "%{http_code} %{content_type}", url],
+                            capture_output=True)
+    return not result.returncode and result.stdout.startswith(b"200 image/")
+
+
+def enrich(repo):
+    path, text = readme(repo)
+    heading = re.search(r"^#\s+([^\n]+)", text, re.M)
+    title = heading[1].strip() if heading else ""
+    if title.lower().startswith(repo["name"].lower()) and not re.search(r"[<>\[\]]", title):
+        repo["title"] = title.replace(" · ", "｜")
+    if not repo.get("description"):
+        for paragraph in re.split(r"\n\s*\n", text.split("\n## ", 1)[0]):
+            if re.match(r"^[\w\u4e00-\u9fff]", paragraph.strip()) and not re.search(r"<|https?://|!\[", paragraph):
+                repo["description"] = paragraph.strip()
+                break
+    for _, url, alt in candidates(repo, path, text)[:3]:
+        if valid_image(url):
+            repo["preview"] = (url, alt or repo["name"] + " 演示")
+            break
+
+
 def render(rows):
     blocks = ["## 近期作品"]
     for date, name, repo, release in rows:
@@ -90,13 +161,21 @@ def render(rows):
             meta += "&nbsp;源码"
         if example:
             title, description, image, alt, demo, label, extra = example
-            links = [f"**[{label}]({demo})**", extra]
+            links = [f"**[{label}]({demo})**", extra, f"[GitHub]({url})"]
             preview = f'<a href="{demo}"><img src="./{image}" width="100%" alt="{alt}"></a>'
         else:
-            title, description = plain(name, 60), plain(repo.get("description") or "", 120)
-            blocks.append(f"**[{title}]({url})**　<sub>{meta}</sub>" + ("<br>" + description if description else ""))
-            continue
-        links.append(f"[GitHub]({url})")
+            title = plain(repo.get("title") or name, 60)
+            description = repo.get("description") or ""
+            if repo.get("title") and description.startswith(repo["title"].replace("｜", " · ") + "："):
+                description = description.split("：", 1)[1]
+            description = plain(description, 140)
+            preview = ""
+            if repo.get("preview"):
+                src, alt = repo["preview"]
+                preview = f'<a href="{url}#readme"><img src="{html.escape(src)}" width="100%" alt="{html.escape(alt[:120])}"></a>'
+            links = [f"**[查看项目]({url}#readme)**"]
+            if repo.get("has_issues"):
+                links.append(f"[反馈建议]({url}/issues)")
         parts = [f"### {title}", description, preview, " · ".join(filter(None, links)) + f"  <sub>{meta}</sub>"]
         blocks.append("\n\n".join(filter(None, parts)))
     return "\n\n".join(blocks)
@@ -111,6 +190,9 @@ def update(text, rows):
 if __name__ == "__main__":
     repos = pages(f"users/{OWNER}/repos")
     rows = recent(repos, lambda name: pages(f"repos/{OWNER}/{name}/releases"))
+    for _, name, repo, _ in rows:
+        if name not in EXAMPLES:
+            enrich(repo)
     path = ROOT / "README.md"
     before = path.read_text(encoding="utf-8")
     after = update(before, rows)
