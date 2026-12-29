@@ -3,6 +3,12 @@
 <!-- projects:start -->
 ## 近期作品
 
+### fold-wardrobe
+
+FOLD 流动衣橱 · 先看整身，再挑单品，再算清还差多少钱。环形秀场、一衣多穿与本机商家后台。 An interactive outfit-first fashion storefront.
+
+**[查看项目](https://github.com/JiangZhiliang-ai/fold-wardrobe#readme)** · [反馈建议](https://github.com/JiangZhiliang-ai/fold-wardrobe/issues)  <sub>2026.12.29&nbsp;源码</sub>
+
 ### Dawn｜个人 AI 创作工作台
 
 找到原始报道、核对出处，写成有来源的长文与小红书卡片（Mac 本机运行，Apple 芯片）
@@ -18,14 +24,6 @@
 <a href="https://jiangzhiliang-ai.github.io/scenes/playspell.html"><img src="./playspell.png" width="100%" alt="游诀的对话与试玩界面，以及《雨后邮差》和《星轨闪击》的实机画面"></a>
 
 **[看 53 秒演示](https://jiangzhiliang-ai.github.io/scenes/playspell.html)** · [8 款游戏](https://github.com/JiangZhiliang-ai/PlaySpell/blob/main/docs/GALLERY.md) · [GitHub](https://github.com/JiangZhiliang-ai/PlaySpell)  <sub>2026.12.28&nbsp;v0.2.0</sub>
-
-### LayerLab｜本地 AI 拆图工具
-
-把木柜上的金猫拖到海边，原来被挡住的书脊怎么办？LayerLab 能把平面图拆成独立图层，**移走摆件，补出背景**，再导出透明 PNG 或分层 PSD。
-
-<a href="https://jiangzhiliang-ai.github.io/LayerLab/?v=012#how"><img src="./layerlab.gif" width="100%" alt="把金色猫摆件从木柜拖到海岸照，书本留在原位"></a>
-
-**[试试跨图拖动](https://jiangzhiliang-ai.github.io/LayerLab/?v=012#how)** · [切换图层](https://jiangzhiliang-ai.github.io/LayerLab/?v=012#room) · [GitHub](https://github.com/JiangZhiliang-ai/LayerLab)  <sub>2026.12.28&nbsp;v0.1.4</sub>
 <!-- projects:end -->
 
 ---
