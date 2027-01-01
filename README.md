@@ -3,6 +3,14 @@
 <!-- projects:start -->
 ## 近期作品
 
+### yingwu-studio
+
+映物创作工作台：商品图、文案、配音短片与合规辅助检查（Apple 芯片 Mac）
+
+<a href="https://github.com/JiangZhiliang-ai/yingwu-studio#readme"><img src="https://raw.githubusercontent.com/JiangZhiliang-ai/yingwu-studio/main/docs/media/%E9%A2%84%E8%A7%88.webp" width="100%" alt="动态预览"></a>
+
+**[查看项目](https://github.com/JiangZhiliang-ai/yingwu-studio#readme)** · [反馈建议](https://github.com/JiangZhiliang-ai/yingwu-studio/issues)  <sub>2027.01.01&nbsp;源码</sub>
+
 ### fold-wardrobe
 
 FOLD 流动衣橱 · 先看整身，再挑单品，再算清还差多少钱。环形秀场、一衣多穿与本机商家后台。 An interactive outfit-first fashion storefront.
@@ -16,14 +24,6 @@ FOLD 流动衣橱 · 先看整身，再挑单品，再算清还差多少钱。�
 <a href="https://github.com/JiangZhiliang-ai/dawn#readme"><img src="https://raw.githubusercontent.com/JiangZhiliang-ai/dawn/main/docs/images/demo.gif" width="100%" alt="Dawn 演示：首页、选题广场、查来源、产品与模型跟踪、X 热点、文章与卡片"></a>
 
 **[查看项目](https://github.com/JiangZhiliang-ai/dawn#readme)** · [反馈建议](https://github.com/JiangZhiliang-ai/dawn/issues)  <sub>2026.12.29&nbsp;v1.0.0</sub>
-
-### PlaySpell 游诀｜AI 游戏创作工具
-
-用一句话描述想玩的游戏，AI 在 Mac 上生成能直接试玩的版本。玩过一局，还能**用对话修改玩法和场景**。比如断桥总是跳不过去，就告诉游诀「桥别改，让我在空中冲刺一次」。
-
-<a href="https://jiangzhiliang-ai.github.io/scenes/playspell.html"><img src="./playspell.png" width="100%" alt="游诀的对话与试玩界面，以及《雨后邮差》和《星轨闪击》的实机画面"></a>
-
-**[看 53 秒演示](https://jiangzhiliang-ai.github.io/scenes/playspell.html)** · [8 款游戏](https://github.com/JiangZhiliang-ai/PlaySpell/blob/main/docs/GALLERY.md) · [GitHub](https://github.com/JiangZhiliang-ai/PlaySpell)  <sub>2026.12.28&nbsp;v0.2.0</sub>
 <!-- projects:end -->
 
 ---
