@@ -3,6 +3,14 @@
 <!-- projects:start -->
 ## 近期作品
 
+### tianhao-workbench
+
+天浩工作台：AI 先回答，人工再接管，会话与工单始终在同一处。企业级 AI 服务与协同工作台（本机演示版）
+
+<a href="https://github.com/JiangZhiliang-ai/tianhao-workbench#readme"><img src="https://raw.githubusercontent.com/JiangZhiliang-ai/tianhao-workbench/main/media/demo.gif" width="100%" alt="演示：访客提问，AI 回答，转人工，坐席接管并确认外发，始终是同一张工单"></a>
+
+**[查看项目](https://github.com/JiangZhiliang-ai/tianhao-workbench#readme)** · [反馈建议](https://github.com/JiangZhiliang-ai/tianhao-workbench/issues)  <sub>2027.01.02&nbsp;源码</sub>
+
 ### yingwu-studio
 
 映物创作工作台：商品图、文案、配音短片与合规辅助检查（Apple 芯片 Mac）
@@ -16,14 +24,6 @@
 FOLD 流动衣橱 · 先看整身，再挑单品，再算清还差多少钱。环形秀场、一衣多穿与本机商家后台。 An interactive outfit-first fashion storefront.
 
 **[查看项目](https://github.com/JiangZhiliang-ai/fold-wardrobe#readme)** · [反馈建议](https://github.com/JiangZhiliang-ai/fold-wardrobe/issues)  <sub>2026.12.29&nbsp;源码</sub>
-
-### Dawn｜个人 AI 创作工作台
-
-找到原始报道、核对出处，写成有来源的长文与小红书卡片（Mac 本机运行，Apple 芯片）
-
-<a href="https://github.com/JiangZhiliang-ai/dawn#readme"><img src="https://raw.githubusercontent.com/JiangZhiliang-ai/dawn/main/docs/images/demo.gif" width="100%" alt="Dawn 演示：首页、选题广场、查来源、产品与模型跟踪、X 热点、文章与卡片"></a>
-
-**[查看项目](https://github.com/JiangZhiliang-ai/dawn#readme)** · [反馈建议](https://github.com/JiangZhiliang-ai/dawn/issues)  <sub>2026.12.29&nbsp;v1.0.0</sub>
 <!-- projects:end -->
 
 ---
